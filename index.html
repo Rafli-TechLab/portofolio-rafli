@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>portofolio Rafli </title>
+    <style>
+        /* Menghias seluruh badan halaman */
+        body {
+            background-color: #ecf0f1; /* Mengubah latar belakang browser jadi biru */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Mengubah jenis huruf seluruh halaman jadi lebih modern */
+            margin: 40px; /* Memberi jarak agar tulisan tidak menempel ke tepi layar */
+        }
+
+        /* Menghias semua daftar list (ul) */
+        ul {
+            background-color: white; /* Kasih warna putih di belakang list */
+            padding: 20px 20px 20px 40px; /* Kasih ruang di dalam kotak putih */
+            border-radius: 8px; /* Membuat sudut kotak membulat */
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* TRIK SULTAN: Memberi efek bayangan agar kotak seolah melayang */
+        }
+        /* 1. Menghias elemen yang berlabel 'judul-utama' */
+        .judul-utama {
+            color:  #0000FF; /* Mengubah warna teks menjadi abu-abu gelap */
+            border-bottom: 3px solid #3498db; /* Memberi garis bawah berwarna biru */
+            padding-bottom: 10px; /* Memberi jarak agar garis bawah tidak menempel ke teks */
+        }
+
+        /* 2. Menghias elemen yang berlabel 'hobi-favorit' */
+        .hobi-favorit {
+            background-color: #f1c40f; /* Memberi warna kuning sebagai latar belakang */
+            color: black; /* Warna teks menjadi hitam agar kontras dengan kuning */
+            padding: 5px 10px; /* Memberi ruang kosong di dalam kotak (atas-bawah 5px, kiri-kanan 10px) */
+            border-radius: 5px; /* Membuat sudut kotak menjadi sedikit melengkung (tumpul) */
+            font-weight: bold; /* Membuat teks menjadi tebal */
+        }
+    </style>
+</head>
+<body>
+    <h1 class="judul-utama">Halo , Nama Saya adalah Rafli</h1>
+    <p>Saya adalah Mahasiswa semester 3 angkatan 2025 yang sedang belajar coding dari nol</p>
+        <button id="tombol-ubah">Ubah Pesan Ini</button>
+    <p id="pesan-dinamis">Teks ini akan berubah jika kamu klik tombol di atas...</p>
+
+    <h2>Kenapa saya ingin belajar coding?</h2>
+    <p>karena saya ingin memiliki kemampuan teknis yang bisa digunakan untuk menciptakan solusi di bidang Webdev, Data Science, dan Cyber Security.</p>
+
+    <h2>Skill yang sedang saya pelajari :</h2>
+    <ul>
+        <li>HTML</li>
+        <li>CSS(segera)</li>
+        <li>Java script (segera)</li>
+        <li>Phyton(segera)</li>
+    
+    </ul>
+
+    <hr>
+        <h2>Hobi saya </h2>
+        <ul>
+            <li>Bermain Game, terutama<b>MOBA</b>dan <b>Strategi</b></li>
+            <li>mendengarkan musik , bisa POP atau <i>Phonk</i></li>
+            <li class="hobi-favorit">bermain catur</li>
+        </ul>
+
+    <hr>
+
+        <h2>Tool keamanan: Password keamanan</h2>
+        <p>Butuh Password aman untuk akun sosial mediamu? Gunakan Tool ini.</p>
+
+        <input type: "number" id="input-panjang"placeholder="ketik panjang password (misal:16)" value="16">
+        <button id="tombol-generate">Buat password</button>
+
+        <p id="hasil-password"style="font-family:monospace; font-size:20px; background-colour:#2c3e50; color:#2ecc71; padding:10px;display: inline-block; border-radius:5px;">...</p>
+<script>
+        // --- KODE LAMA (Tombol Ubah Pesan) ---
+        const tombol = document.getElementById('tombol-ubah');
+        const teksPesan = document.getElementById('pesan-dinamis');
+        tombol.addEventListener('click', function() {
+            teksPesan.innerText = "Tadaaaa! Teks ini sudah diubah oleh JavaScript.";
+            teksPesan.style.color = "red";
+            teksPesan.style.fontWeight = "bold";
+        });
+
+        // --- KODE BARU (Password Generator) ---
+        const tombolGenerate = document.getElementById('tombol-generate');
+        const hasilPassword = document.getElementById('hasil-password');
+        const inputPanjang = document.getElementById('input-panjang');
+
+        tombolGenerate.addEventListener('click', function() {
+            // 1. Siapkan bahan (Sama seperti string.ascii_lowercase dll di Python)
+            const hurufKecil = 'abcdefghijklmnopqrstuvwxyz';
+            const hurufBesar = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const angka = '0123456789';
+            const simbol = '!@#$%^&*()_+~|}{[]:;?><,./-=';
+            const semuaBahan = hurufKecil + hurufBesar + angka + simbol;
+
+            // 2. Ambil panjang dari input user
+            let panjang = parseInt(inputPanjang.value);
+            let passwordBaru = "";
+
+            // 3. Looping (Sama seperti 'for i in range' di Python)
+            for(let i = 0; i < panjang; i++) {
+                // Math.random() adalah cara JavaScript untuk mengacak angka
+                let randomIndex = Math.floor(Math.random() * semuaBahan.length);
+                passwordBaru += semuaBahan[randomIndex];
+            }
+
+            // 4. Tampilkan ke layar
+            hasilPassword.innerText = passwordBaru;
+        });
+    </script>
+
+</body>
+</html>
