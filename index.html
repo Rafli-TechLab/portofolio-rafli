@@ -61,7 +61,13 @@
             <li>mendengarkan musik , bisa POP atau <i>Phonk</i></li>
             <li class="hobi-favorit">bermain catur</li>
         </ul>
-
+    <h2>📊 Data Dashboard: Kutipan Terkenal</h2>
+    <p>Data ini diambil secara otomatis menggunakan Python (Web Scraper) dan ditampilkan di web menggunakan JavaScript.</p>
+    
+    <!-- Wadah kosong yang akan diisi oleh JavaScript nanti -->
+    <div id="dashboard-container" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        
+    </div>
     <hr>
 
         <h2>Tool keamanan: Password keamanan</h2>
@@ -72,6 +78,19 @@
 
         <p id="hasil-password"style="font-family:monospace; font-size:20px; background-colour:#2c3e50; color:#2ecc71; padding:10px;display: inline-block; border-radius:5px;">...</p>
 <script>
+            // --- DATA DARI PYTHON (Dikonversi ke format JSON) ---
+        const dataDariPython = [
+            { penulis: "Albert Einstein", kutipan: "The world as we have created it is a process of our thinking. It cannot be changed without changing our thinking." },
+            { penulis: "J.K. Rowling", kutipan: "It is our choices that show what we truly are, far more than our abilities." },
+            { penulis: "Jane Austen", kutipan: "The person, be it gentleman or lady, who has not pleasure in a good novel, must be intolerably stupid." },
+            { penulis: "Marilyn Monroe", kutipan: "Imperfection is beauty, madness is genius and it's better to be absolutely ridiculous than absolutely boring." },
+            { penulis: "André Gide", kutipan: "It is better to be hated for what you are than to be loved for what you are not." },
+            { penulis: "Thomas A. Edison", kutipan: "I have not failed. I've just found 10,000 ways that won't work." },
+            { penulis: "Eleanor Roosevelt", kutipan: "Do what you feel in your heart to be right - for you'll be criticized anyway." },
+            { penulis: "Steve Martin", kutipan: "A day without sunshine is like, you know, night." },
+            { penulis: "Bob Marley", kutipan: "Who are you to judge the life I live? I am not perfect and I don't have to be!" },
+            { penulis: "Dr. Seuss", kutipan: "Don't cry because it's over. Smile because it happened." }
+        ];
         // --- KODE LAMA (Tombol Ubah Pesan) ---
         const tombol = document.getElementById('tombol-ubah');
         const teksPesan = document.getElementById('pesan-dinamis');
@@ -85,6 +104,8 @@
         const tombolGenerate = document.getElementById('tombol-generate');
         const hasilPassword = document.getElementById('hasil-password');
         const inputPanjang = document.getElementById('input-panjang');
+
+        
 
         tombolGenerate.addEventListener('click', function() {
             // 1. Siapkan bahan (Sama seperti string.ascii_lowercase dll di Python)
@@ -107,6 +128,25 @@
 
             // 4. Tampilkan ke layar
             hasilPassword.innerText = passwordBaru;
+        });
+                // --- LOGIKA DASHBOARD ---
+        const wadahDashboard = document.getElementById('dashboard-container');
+
+        // Looping khusus Array (forEach)
+        dataDariPython.forEach(function(item) {
+            // Membuat elemen kartu baru
+            let kartu = document.createElement('div');
+            
+            // Mengisi konten kartu dengan data dari Array
+            kartu.innerHTML = `
+                <div style="background-color: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); border-left: 5px solid #3498db;">
+                    <p style="font-style: italic; color: #333;">"${item.kutipan}"</p>
+                    <p style="text-align: right; font-weight: bold; color: #2c3e50; margin-top: 10px;">- ${item.penulis}</p>
+                </div>
+            `;
+            
+            // Menempelkan kartu ke wadah di HTML
+            wadahDashboard.appendChild(kartu);
         });
     </script>
 
